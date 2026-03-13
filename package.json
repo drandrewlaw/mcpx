@@ -1,5 +1,5 @@
 {
-  "name": "mcpx",
+  "name": "@iotpebble/mcpx",
   "version": "0.1.0",
   "description": "The MCP Explorer CLI — explore, test, and debug MCP servers from your terminal",
   "type": "module",

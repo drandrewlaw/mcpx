@@ -23,10 +23,10 @@ The MCP ecosystem is exploding, but developer tooling hasn't kept up:
 
 ```bash
 # Use instantly with npx (no install needed)
-npx mcpx ./my-server.js
+npx @iotpebble/mcpx ./my-server.js
 
 # Or install globally
-npm install -g mcpx
+npm install -g @iotpebble/mcpx
 ```
 
 ## Usage
