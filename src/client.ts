@@ -1,7 +1,25 @@
+import fs from "node:fs";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { SSEClientTransport } from "@modelcontextprotocol/sdk/client/sse.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+
+/**
+ * Resolve absolute paths through fs.realpathSync so that symlinks like
+ * /tmp -> /private/tmp on macOS are resolved. This avoids issues with MCP
+ * servers that do path validation against the canonical path.
+ */
+function resolvePathArgs(args: string[]): string[] {
+  return args.map((arg) => {
+    if (!arg.startsWith("/")) return arg;
+    try {
+      return fs.realpathSync(arg);
+    } catch {
+      // Path doesn't exist (yet); return as-is
+      return arg;
+    }
+  });
+}
 
 export type TransportType = "stdio" | "sse" | "http";
 
@@ -41,7 +59,8 @@ export async function createClient(opts: ConnectOptions): Promise<Client> {
   } else if (opts.command) {
     transport = new StdioClientTransport({
       command: opts.command,
-      args: opts.args || [],
+      args: resolvePathArgs(opts.args || []),
+      stderr: "pipe",
     });
   } else {
     throw new Error("Must provide either a command or URL to connect");

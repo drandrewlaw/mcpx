@@ -85,6 +85,22 @@ mcpx bench -n 50 ./my-server.js   # 50 iterations
 
 Output includes min, max, avg, and p95 latency.
 
+### Auto-discover from Config
+
+Load MCP servers directly from your Claude Desktop config:
+
+```bash
+# List all configured servers
+mcpx --config
+
+# Connect to a named server
+mcpx --config --server filesystem list tools
+mcpx --config --server filesystem
+
+# Use a custom config path
+mcpx --config ~/my-config.json --server myserver test
+```
+
 ## Transport Support
 
 | Transport | Flag | Example |
