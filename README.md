@@ -8,6 +8,8 @@
 npx mcpx ./my-server.js
 ```
 
+![mcpx demo](demo.gif)
+
 ## Why mcpx?
 
 The MCP ecosystem is exploding, but developer tooling hasn't kept up:
